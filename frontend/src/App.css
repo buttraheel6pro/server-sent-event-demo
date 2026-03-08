@@ -1,0 +1,217 @@
+/* ─── Reset & Variables ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #0d1117;
+  --surface:     #161b22;
+  --surface-2:   #1c2333;
+  --border:      #30363d;
+  --accent:      #58a6ff;
+  --accent-hover:#79c0ff;
+  --danger:      #f85149;
+  --danger-hover:#ff7b72;
+  --clear:       #6e7681;
+  --clear-hover: #8b949e;
+  --text:        #e6edf3;
+  --text-muted:  #7d8590;
+  --green:       #3fb950;
+  --bubble-ai:   #1c2333;
+  --bubble-border:#30363d;
+  --radius:      12px;
+  --shadow:      0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────────── */
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  margin-top: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ─── Controls card ──────────────────────────────────────────────────────────── */
+.controls-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── Status badge ───────────────────────────────────────────────────────────── */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status--connected    .status-dot { background: var(--green);      box-shadow: 0 0 6px var(--green); }
+.status--connected                 { color: var(--green); }
+.status--disconnected .status-dot { background: var(--text-muted); }
+.status--disconnected              { color: var(--text-muted); }
+.status--error        .status-dot { background: var(--danger);     box-shadow: 0 0 6px var(--danger); }
+.status--error                     { color: var(--danger); }
+
+/* ─── Buttons ────────────────────────────────────────────────────────────────── */
+.button-group { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+.btn {
+  padding: 0.45rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s, transform 0.1s;
+}
+.btn:active  { transform: scale(0.97); }
+.btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+.btn--connect    { background: var(--accent);  color: #0d1117; }
+.btn--connect:not(:disabled):hover    { background: var(--accent-hover); }
+
+.btn--disconnect { background: var(--danger);  color: #0d1117; }
+.btn--disconnect:not(:disabled):hover { background: var(--danger-hover); }
+
+.btn--clear      { background: var(--surface-2); color: var(--clear); border: 1px solid var(--border); }
+.btn--clear:not(:disabled):hover      { color: var(--clear-hover); background: var(--border); }
+
+/* ─── Chat window ────────────────────────────────────────────────────────────── */
+.chat-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.25rem;
+  min-height: 320px;
+  max-height: 600px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.chat-window::-webkit-scrollbar       { width: 5px; }
+.chat-window::-webkit-scrollbar-track { background: transparent; }
+.chat-window::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ─── Empty state ────────────────────────────────────────────────────────────── */
+.empty-state {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  margin: auto;
+}
+
+/* ─── Message row (avatar + bubble) ─────────────────────────────────────────── */
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  animation: fade-up 0.2s ease-out;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Avatar ─────────────────────────────────────────────────────────────────── */
+.avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #0d1117;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Bubble ─────────────────────────────────────────────────────────────────── */
+.bubble {
+  background: var(--bubble-ai);
+  border: 1px solid var(--bubble-border);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text);
+  max-width: calc(100% - 50px);
+  word-break: break-word;
+}
+
+.bubble--streaming {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent)22;
+}
+
+/* ─── Blinking cursor (shown while a message is still streaming) ─────────────── */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  animation: blink 0.85s step-start infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
